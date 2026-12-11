@@ -1,11 +1,11 @@
-import { navItems } from '../data/siteContent'
+import { companyName, navItems } from '../data/siteContent'
 import headerLogo from '../assets/Images/slimzz-logo-header-400.png'
 
 function Header() {
   return (
     <header className="ses-header">
       <div className="ses-container ses-header-inner">
-        <a className="ses-brand" href="#" aria-label="SLIMZZ Enterprise Solutions home">
+        <a className="ses-brand" href="#" aria-label={`${companyName} home`}>
           <div className="ses-brand-icon-wrap">
             <img 
               src={headerLogo} 
@@ -14,7 +14,7 @@ function Header() {
             />
           </div>
           <span className="ses-brand-text">
-            SLimzz Enterprise Solutions
+            {companyName}
           </span>
         </a>
 
@@ -31,7 +31,7 @@ function Header() {
         </nav>
 
         <a className="ses-button ses-button-primary" href="#contact">
-          Schedule a Consultation
+          Request a Consultation
         </a>
       </div>
     </header>

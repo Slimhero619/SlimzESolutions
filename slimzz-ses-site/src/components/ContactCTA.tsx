@@ -17,10 +17,10 @@ function ContactCTA() {
         <div className="ses-contact-strip">
           <div className="ses-contact-strip-actions">
             <a
-              href={`mailto:${contactContent.email}?subject=Consultation%20Request%20-%20SLIMZZ%20Enterprise%20Solutions&body=Hello%20SLIMZZ%20Enterprise%20Solutions%2C%0A%0AI%20would%20like%20to%20schedule%20a%20consultation.%0A%0AHere%20is%20a%20brief%20summary%20of%20what%20we%20need%3A`}
+              href={`mailto:${contactContent.email}?subject=Consultation%20Request%20-%20SLIMZZ%20Enterprise%20Solutions&body=Hello%20SLIMZZ%20Enterprise%20Solutions%2C%0A%0AI%20would%20like%20to%20request%20a%20consultation.%0A%0AHere%20is%20a%20brief%20summary%20of%20what%20we%20need%3A`}
               className="ses-button ses-button-primary"
             >
-              Schedule a Consultation
+              Request a Consultation
             </a>
           </div>
           <div className="ses-contact-strip-left">
