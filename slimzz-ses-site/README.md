@@ -1,6 +1,18 @@
 # SLIMZZ Enterprise Solutions Site
 
-Single-page website foundation for SLIMZZ Enterprise Solutions, built with React + TypeScript + Vite.
+React, TypeScript and Vite power the [consulting homepage](index.html) and [app demos](demos/index.html).
+
+## Running the site
+
+From this directory, run `npm ci` and `npm run dev`. Visit `/` and `/demos/`. Run `npm run lint`, `npm run build` and `npm run preview` to check the production build. Serve the contents of `dist` from the domain root with directory indexes enabled. Both pages have their own HTML entry in `vite.config.ts`.
+
+## Updating the showcase
+
+The homepage features the first entry in [demos.ts](src/data/demos.ts). Add another object for each app. Put the standalone HTML, its image files and license notices under `public/demos/<slug>/`. Each demo runs on the site’s own origin, so use only trusted builds with fictional records and a unique browser storage key. Keep that key in sync with `storageKey` so the reset button clears only that demo. The Asset Manager snapshot is independent of the SharePoint project and connects to no tenant.
+
+For a quick release check, use the header and mobile menu to move between both pages. Open each gallery image and launch the demo. Create a sample asset, close and reopen, then reset to the original 25 records. Check that Escape dismisses an open form first, then the demo. Confirm the consultation links in [siteContent.ts](src/data/siteContent.ts) before publishing.
+
+## Earlier updates
 
 ## Status
 
@@ -39,7 +51,7 @@ Single-page website foundation for SLIMZZ Enterprise Solutions, built with React
 - **TypeScript & Build Verification**:
   - Removed unused imports and verified compilation passes cleanly.
 
-## Current Section Order
+## Previous Section Order (Mission 4)
 
 1. Header
 2. Hero

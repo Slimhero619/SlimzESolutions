@@ -1,41 +1,42 @@
+import { useRef, useState } from 'react'
 import { companyName, navItems } from '../data/siteContent'
-import headerLogo from '../assets/Images/slimzz-logo-header-400.png'
+import Icon from './Icon'
 
-function Header() {
+export function Brand() {
   return (
-    <header className="ses-header">
-      <div className="ses-container ses-header-inner">
-        <a className="ses-brand" href="#" aria-label={`${companyName} home`}>
-          <div className="ses-brand-icon-wrap">
-            <img 
-              src={headerLogo} 
-              alt="" 
-              className="ses-brand-icon-img" 
-            />
-          </div>
-          <span className="ses-brand-text">
-            {companyName}
-          </span>
-        </a>
+    <a className="brand" href="/" aria-label={companyName + ' home'}>
+      <span className="brand-mark"><img src="/wolf.png" alt="" width="34" height="37" /></span>
+      <span>SLIMZZ<small>Enterprise Solutions</small></span>
+    </a>
+  )
+}
 
-        <nav aria-label="Primary">
-          <ul className="ses-nav-list">
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <a className="ses-nav-link" href={item.href}>
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+export default function Header({ isDemos }: { isDemos: boolean }) {
+  const [open, setOpen] = useState(false)
+  const toggle = useRef<HTMLButtonElement>(null)
+  return (
+    <header className="header" onKeyDown={event => {
+      if (event.key === 'Escape' && open) {
+        setOpen(false)
+        toggle.current?.focus()
+      }
+    }} onBlur={event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+    }}>
+      <div className="container header-inner">
+        <Brand />
+        <button ref={toggle} className="nav-toggle" aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open} aria-controls="navigation" onClick={() => setOpen(!open)}>
+          <Icon name={open ? 'close' : 'menu'} size={24} />
+        </button>
+        <nav id="navigation" className={open ? 'open' : ''} aria-label="Primary">
+          {navItems.map(({ label, href }) =>
+            <a key={label} href={href} onClick={() => setOpen(false)}
+              aria-current={isDemos && href === '/demos/' ? 'page' : undefined}>{label}</a>
+          )}
         </nav>
-
-        <a className="ses-button ses-button-primary" href="#contact">
-          Request a Consultation
-        </a>
+        <a href="#contact" className="button outline" onClick={() => setOpen(false)}>Get in Touch</a>
       </div>
     </header>
   )
 }
-
-export default Header

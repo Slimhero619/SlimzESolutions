@@ -1,38 +1,27 @@
-import { heroContent } from '../data/siteContent'
-import slimzzHeroLogo from '../assets/Images/slimzz-hero-logo.png'
+import { capabilities, companyName, tagline } from '../data/siteContent'
+import Icon from './Icon'
 
-function Hero() {
+export default function Hero() {
   return (
-    <section className="ses-hero" aria-labelledby="hero-title">
-      <div className="ses-container ses-hero-grid">
-        <div>
-          <p className="ses-kicker">Microsoft 365 Consulting</p>
-          <h1 id="hero-title" className="ses-hero-title">
-            {heroContent.headline}
-          </h1>
-          <p className="ses-hero-text">{heroContent.supportingText}</p>
-
-          <div className="ses-hero-actions">
-            <a className="ses-button ses-button-primary" href="#contact">
-              Request a Consultation
-            </a>
-            <a className="ses-button ses-button-secondary" href="#services">
-              View Services
-            </a>
+    <section className="hero" aria-labelledby="hero-title">
+      <div className="hero-stage grid-bg">
+        <div className="circuit top" aria-hidden="true" />
+        <div className="circuit bottom" aria-hidden="true" />
+        <div className="hero-content">
+          <div className="emblem">
+            <img src="/wolf.webp" alt="" width="621" height="680" fetchPriority="high" />
           </div>
-        </div>
-
-        <div className="ses-hero-visual">
-          <img 
-            src={slimzzHeroLogo} 
-            alt="Slimzz Enterprise Solutions Logo" 
-            className="ses-hero-visual-img"
-          />
+          <p className="specialty">Microsoft 365 Consulting &amp; Enterprise Architecture</p>
+          <h1 id="hero-title">{companyName}</h1>
+          <p className="tagline">{tagline}</p>
+          <a className="button primary" href="/demos/">View Demos <Icon name="arrow" /></a>
         </div>
       </div>
+      <ul className="capabilities" aria-label="Areas of expertise">
+        {capabilities.map(({ label, icon }) => (
+          <li key={label}><Icon name={icon} />{label}</li>
+        ))}
+      </ul>
     </section>
   )
 }
-
-export default Hero
-

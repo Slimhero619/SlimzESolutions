@@ -1,26 +1,21 @@
-import { engagementOptions } from '../data/siteContent'
+import { consultationLink, engagementOptions } from '../data/siteContent'
+import Icon from './Icon'
 
-function EngagementOptions() {
+export default function EngagementOptions() {
   return (
-    <section className="ses-section" aria-labelledby="engagement-title">
-      <div className="ses-container">
-        <p className="ses-kicker">How We Work</p>
-        <h2 id="engagement-title" className="ses-section-title">
-          Three ways to start, depending on where you are
-        </h2>
-
-        <div className="ses-card-grid">
-          {engagementOptions.map((option) => (
-            <article key={option.title} className="ses-card ses-card-compact">
-              <h3>{option.title}</h3>
-              <p>{option.summary}</p>
-              {option.startingAt ? <p className="ses-price">{option.startingAt}</p> : null}
-            </article>
-          ))}
-        </div>
+    <section id="pricing" className="container section" aria-labelledby="pricing-title">
+      <p className="eyebrow">Engagements &amp; pricing</p>
+      <h2 id="pricing-title">Ways to work with us</h2>
+      <div className="plans">
+        {engagementOptions.map(({ title, summary, price }) => (
+          <a key={title} href={consultationLink(title)} aria-label={'Email us about ' + title + ', starting at ' + price}>
+            <h3>{title}</h3>
+            <p>{summary}</p>
+            <span className="price"><small>Starting at</small>{price}</span>
+            <Icon name="diagonal" />
+          </a>
+        ))}
       </div>
     </section>
   )
 }
-
-export default EngagementOptions

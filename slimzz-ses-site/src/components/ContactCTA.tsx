@@ -1,38 +1,38 @@
-import { contactContent } from '../data/siteContent'
+import { useState } from 'react'
+import { consultationLink, email } from '../data/siteContent'
+import Icon from './Icon'
 
-function ContactCTA() {
+export default function ContactCTA() {
+  const [message, setMessage] = useState('')
+  async function copyAddress() {
+    try {
+      await navigator.clipboard.writeText(email)
+      setMessage('Email copied')
+    } catch {
+      setMessage('Select the address to copy it manually.')
+    }
+    window.setTimeout(() => setMessage(''), 3000)
+  }
+
   return (
-    <section id="contact" className="ses-section ses-contact" aria-labelledby="contact-title">
-      <div className="ses-container">
-        <div className="ses-contact-header">
-          <p className="ses-kicker">Next Step</p>
-          <h2 id="contact-title" className="ses-section-title">
-            {contactContent.heading}
-          </h2>
-          <p className="ses-contact-supporting">
-            {contactContent.text}
-          </p>
-        </div>
-
-        <div className="ses-contact-strip">
-          <div className="ses-contact-strip-actions">
-            <a
-              href={`mailto:${contactContent.email}?subject=Consultation%20Request%20-%20SLIMZZ%20Enterprise%20Solutions&body=Hello%20SLIMZZ%20Enterprise%20Solutions%2C%0A%0AI%20would%20like%20to%20request%20a%20consultation.%0A%0AHere%20is%20a%20brief%20summary%20of%20what%20we%20need%3A`}
-              className="ses-button ses-button-primary"
-            >
-              Request a Consultation
-            </a>
-          </div>
-          <div className="ses-contact-strip-left">
-            <p className="ses-contact-strip-label">Or reach out directly:</p>
-            <a href={`mailto:${contactContent.email}`} className="ses-contact-strip-email">
-              {contactContent.email}
-            </a>
+    <section className="contact grid-bg" id="contact" aria-labelledby="contact-title">
+      <div className="container section">
+        <p className="eyebrow">Get in touch</p>
+        <h2 id="contact-title">What’s slowing your team down?</h2>
+        <p>Tell us what you’re trying to do, where work gets stuck and who’s involved.</p>
+        <div className="contact-actions">
+          <a className="button primary" href={consultationLink('a Microsoft 365 project')}>
+            Request a Consultation <Icon name="diagonal" size={18} />
+          </a>
+          <div className="email">
+            <a href={'mailto:' + email}>{email}</a>
+            <button aria-label="Copy email address" title="Copy email address" onClick={copyAddress}>
+              <Icon name={message === 'Email copied' ? 'check' : 'copy'} size={17} />
+            </button>
+            <span role="status">{message}</span>
           </div>
         </div>
       </div>
     </section>
   )
 }
-
-export default ContactCTA

@@ -1,39 +1,23 @@
 import { projectExamples } from '../data/siteContent'
+import Icon from './Icon'
 
-function ProofSection() {
+export default function ProofSection() {
   return (
-    <section className="ses-section" aria-labelledby="proof-title">
-      <div className="ses-container">
-        <p className="ses-kicker">Real-World Experience</p>
-        <h2 id="proof-title" className="ses-section-title">
-          Problems We've Solved
-        </h2>
-        <p className="ses-section-text">
-          Anonymized examples from past Microsoft 365 and Power Platform engagements across government, enterprise, and mid-size organizations.
-        </p>
-
-        <div className="ses-card-grid">
-          {projectExamples.map((example) => (
-            <article key={example.title} className="ses-card ses-proof-card">
-              <h3>{example.title}</h3>
-              <div className="ses-proof-detail">
-                <p className="ses-proof-label">Situation</p>
-                <p>{example.situation}</p>
-              </div>
-              <div className="ses-proof-detail">
-                <p className="ses-proof-label">What We Did</p>
-                <p>{example.work}</p>
-              </div>
-              <div className="ses-proof-detail">
-                <p className="ses-proof-label">Outcome</p>
-                <p>{example.outcome}</p>
-              </div>
-            </article>
-          ))}
-        </div>
+    <section className="container section columns proof" aria-labelledby="proof-title">
+      <div>
+        <p className="eyebrow">Project examples</p>
+        <h2 id="proof-title">Problems we’ve solved</h2>
+        <p>Examples from past engagements, with client details removed.</p>
+      </div>
+      <div>
+        {projectExamples.map(({ title, problem, work }, index) => (
+          <details key={title} name="projects" open={index === 0}>
+            <summary>{title}<Icon name="plus" /></summary>
+            <p>{problem}</p>
+            <p>{work}</p>
+          </details>
+        ))}
       </div>
     </section>
   )
 }
-
-export default ProofSection

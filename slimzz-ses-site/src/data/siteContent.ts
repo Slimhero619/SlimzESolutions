@@ -1,138 +1,77 @@
-export interface NavItem {
-  label: string
-  href: '#services' | '#about' | '#contact'
-}
-
-export interface ServiceItem {
-  title: string
-  description: string
-}
-
-export interface EngagementOption {
-  title: string
-  summary: string
-  startingAt?: string
-}
-
 export const companyName = 'SLIMZZ Enterprise Solutions'
+export const tagline = 'Precision over noise. Simplicity over chaos.'
+export const email = 'slimzztv@outlook.com'
 
-export const navItems: NavItem[] = [
-  { label: 'Services', href: '#services' },
-  { label: 'About', href: '#about' },
+export const navItems = [
+  { label: 'Services', href: '/#services' },
+  { label: 'Demos', href: '/demos/' },
+  { label: 'About', href: '/#about' },
   { label: 'Contact', href: '#contact' },
 ]
 
-export const heroContent = {
-  headline:
-    'Microsoft 365 solutions that remove manual work and make your business easier to run.',
-  supportingText:
-    'Slimzz Enterprise Solutions helps organizations fix broken workflows, clean up SharePoint, and build practical Power Apps and Power Automate solutions without unnecessary complexity.',
-}
+export const capabilities = [
+  { label: 'Microsoft 365 Integration', icon: 'grid' },
+  { label: 'Cloud Architecture', icon: 'cloud' },
+  { label: 'Precision Automation', icon: 'automation' },
+  { label: 'Enterprise Security', icon: 'shield' },
+] as const
 
-export const services: ServiceItem[] = [
+export const services = [
   {
-    title: 'Power Automate Rescue & Workflow Automation',
-    description:
-      'Fix failing flows, rebuild unreliable approvals, and automate repetitive business processes that are wasting your team\u2019s time.',
+    icon: 'layers',
+    title: 'Custom business apps',
+    description: 'Give your team one place to log equipment, submit requests or track approvals. We build apps in Power Apps and the SharePoint Framework.',
   },
   {
-    title: 'SharePoint Cleanup & Governance',
-    description:
-      'Clean up confusing SharePoint environments, permissions, site structure, and document processes so your team can actually use Microsoft 365 effectively.',
+    icon: 'flow',
+    title: 'Workflow automation',
+    description: 'We trace failed Power Automate runs, repair approval routes and add alerts so the right person knows when a request needs attention.',
   },
   {
-    title: 'Power Apps & Business Process Solutions',
-    description:
-      'Replace spreadsheets, email chains, and manual processes with practical Power Apps and Microsoft 365 solutions built around how your business actually operates.',
+    icon: 'folder',
+    title: 'SharePoint governance',
+    description: 'We reorganize sites and libraries, review permissions and help site owners keep documents easy to find and access up to date.',
   },
-]
+] as const
 
-export const problemPoints: string[] = [
-  'Power Automate flows that fail without warning or were built by someone no longer with the organization',
-  'Approvals and repetitive tasks still running through email, chat, or manual follow-up',
-  'SharePoint permissions and site structure that have become difficult to manage or explain',
-  'Business processes held together by spreadsheets, disconnected tools, and tribal knowledge',
-  'A Microsoft 365 environment that grew organically without governance or clear ownership',
-]
-
-export interface ProjectExample {
-  title: string
-  situation: string
-  work: string
-  outcome: string
-}
-
-export const projectExamples: ProjectExample[] = [
+export const projectExamples = [
   {
-    title: 'Workflow Reliability',
-    situation:
-      'A business-critical approval workflow had become difficult to troubleshoot and maintain. Failures were hard to trace, and no one on the team felt confident making changes.',
-    work:
-      'Analyzed the Power Automate logic end-to-end \u2014 approval routing, loops, conditions, ownership, and failure points \u2014 then restructured the flow for clarity and resilience.',
-    outcome:
-      'Simplified the process, improved reliability, and made the workflow easier for the organization to support without outside help.',
+    title: 'Finding where approvals stalled',
+    problem: 'When a critical approval stopped moving, no one knew which step had failed or who could fix it.',
+    work: 'We traced the Power Automate flow from submission to approval, simplified its conditions and clarified who owned each step. The team could then troubleshoot failed requests on its own.',
   },
   {
-    title: 'Business Process Modernization',
-    situation:
-      'An operational process depended on a mix of SharePoint lists, email threads, spreadsheets, and manual handoffs. There was no single source of truth and no clear ownership.',
-    work:
-      'Evaluated the full process and designed a cleaner Microsoft 365 architecture using the appropriate combination of SharePoint, Power Apps, Power Automate, Dataverse, and reporting.',
-    outcome:
-      'Created a more structured, maintainable process with clearer ownership, better visibility, and far less manual coordination.',
+    title: 'Tracking work across handoffs',
+    problem: 'Teams used separate spreadsheets, SharePoint lists and emails to track the same process. Each handoff meant checking several places for the latest status.',
+    work: 'We mapped each handoff and designed a shared Microsoft 365 workflow. Staff could see who owned the next step and which requests needed follow-up.',
   },
   {
-    title: 'Access & Permissions Automation',
-    situation:
-      'User access to business systems and reporting required repetitive manual administration. Changes were slow, inconsistent, and dependent on specific individuals.',
-    work:
-      'Designed automation around Microsoft 365 permissions, team membership, APIs, environment configuration, and role-based access controls.',
-    outcome:
-      'Reduced manual administration and established a more repeatable, auditable access-management approach.',
+    title: 'Making access changes easier to audit',
+    problem: 'Access to apps and reports depended on individual administrators repeating the same steps for each person.',
+    work: 'We connected team membership to role-based permissions and automated recurring changes. Administrators gained a consistent process they could review and audit.',
   },
 ]
 
-export const aboutContent = {
-  consultant: 'Anthony Drake',
-  summary:
-    'U.S. Air Force veteran, Microsoft 365 consultant, and Power Platform developer with over 15 years of hands-on delivery across government, military, healthcare, and enterprise environments.',
-  highlights: ['U.S. Air Force Veteran', 'Enterprise & Government Delivery', 'Documentation & Handoff Focus'],
-}
-
-export const engagementOptions: EngagementOption[] = [
+export const engagementOptions = [
   {
     title: 'Microsoft 365 Systems Review',
-    summary:
-      'A focused assessment for organizations that know something is inefficient or unreliable but aren\u2019t sure where to start. We evaluate SharePoint structure, permissions, Power Automate flow health, process bottlenecks, ownership risks, and governance gaps \u2014 then deliver a clear, prioritized action plan.',
-    startingAt: 'Starting at $1,500',
+    summary: 'We review your sites, permissions and workflows and give you a prioritized list of fixes.',
+    price: '$1,500',
   },
   {
     title: 'Workflow Rescue & Cleanup',
-    summary:
-      'Fix an existing Microsoft 365 process that is failing, difficult to maintain, or causing operational problems. This includes broken Power Automate flows, email-driven approvals, duplicate automation, SharePoint workflow issues, and manual steps that should be automated.',
-    startingAt: 'Starting at $3,500',
+    summary: 'We repair an unreliable process, test the changes and document how your team can maintain it.',
+    price: '$3,500',
   },
   {
     title: 'Business Process Solution',
-    summary:
-      'Design and build a complete Microsoft 365 solution around an actual business process \u2014 replacing disconnected spreadsheets, email chains, and manual work with a maintainable system using Power Apps, Power Automate, SharePoint, Dataverse, or Power BI.',
-    startingAt: 'Starting at $6,000',
+    summary: 'We design, build and hand over a custom app or workflow for one business process.',
+    price: '$6,000',
   },
 ]
 
-export const contactContent = {
-  heading: 'Let\u2019s look at what\u2019s slowing your business down.',
-  text: 'The first conversation is about understanding your current environment and figuring out whether SLIMZZ Enterprise Solutions is the right fit. No commitment, no sales pitch \u2014 just a practical look at what\u2019s not working and what it would take to fix it.',
-  email: 'slimzztv@outlook.com',
+export function consultationLink(topic: string) {
+  const body = 'Hello SLIMZZ,\n\nI’d like to discuss ' + topic + '.\n\nHere’s what our team needs help with:\n'
+  return 'mailto:' + email + '?subject=' + encodeURIComponent('Consultation request | ' + topic)
+    + '&body=' + encodeURIComponent(body)
 }
-
-export const footerKeywords = [
-  'Microsoft 365',
-  'SharePoint Online',
-  'Power Platform',
-  'Power Apps',
-  'Power Automate',
-  'Power BI',
-  'Governance',
-  'Workflow Automation',
-]

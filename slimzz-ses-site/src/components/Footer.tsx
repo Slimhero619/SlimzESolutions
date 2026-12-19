@@ -1,18 +1,20 @@
-import { companyName, footerKeywords } from '../data/siteContent'
+import { companyName } from '../data/siteContent'
+import { Brand } from './Header'
 
-function Footer() {
-  const currentYear = new Date().getFullYear()
-
+export default function Footer() {
   return (
-    <footer className="ses-footer">
-      <div className="ses-container ses-footer-inner">
-        <p className="ses-footer-name">{companyName}</p>
-        <p className="ses-footer-keywords">{footerKeywords.join(' • ')}</p>
-        <p className="ses-footer-meta">Miami, FL / Remote</p>
-        <p className="ses-footer-meta">© {currentYear} {companyName}. All rights reserved.</p>
+    <footer className="container footer">
+      <Brand />
+      <nav aria-label="Footer">
+        <a href="/#services">Services</a>
+        <a href="/demos/">Demos</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#about">About</a>
+      </nav>
+      <div>
+        <p>Miami, FL · Remote</p>
+        <p>© {new Date().getFullYear()} {companyName}</p>
       </div>
     </footer>
   )
 }
-
-export default Footer

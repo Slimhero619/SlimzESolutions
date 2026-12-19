@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 420" fill="none">
+  <defs>
+    <linearGradient id="ink" x1="0" x2="1" y1=".65" y2="0">
+      <stop stop-color="#79dbff"/>
+      <stop offset="1" stop-color="#1ae5d2"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#80fff9" stop-opacity=".9"/>
+      <stop offset=".3" stop-color="#23e5e1" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#23e5e1" stop-opacity="0"/>
+    </radialGradient>
+    <g id="pin">
+      <circle r="5" stroke="#60dcd9" stroke-width="1.8" fill="#123343"/>
+      <circle r="2" fill="#99fff8"/>
+    </g>
+    <g id="lit">
+      <circle r="24" fill="url(#light)"/>
+      <circle r="5" fill="#60faed"/>
+      <circle r="2.5" fill="#d8ffff"/>
+    </g>
+    <path id="tooth" d="M0 0v11m7 0V0m7 0v11m7 0V0m7 0v11m7 0V0m7 0v11m7 0V0m7 0v11m7 0V0" stroke="#49cfdb" stroke-width="2.6"/>
+  </defs>
+  <g stroke="url(#ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M540 132H459L340 13V0M540 113h-75l-95-95V0M540 96h-68L397 21V0M540 79h-60l-32-32 47-47"/>
+    <path d="M398 0v55L315 138H151M426 0v60l-40 40M389 0v42l-78 78H103M13 101h285l34-34V0M90 81h200l21-21V0"/>
+    <path d="M540 147h-99l-33-33h-52l-75 75H160M540 164H420l-33-33h-21l-77 77H102M235 153h-68l-20 20H71"/>
+    <path d="M540 184H392l-92 92v66M540 202H401l-83 83v68l41 41M540 221H410l-75 75v38"/>
+    <path d="M540 240H424l-30 30v66l-23 23v47M540 259h-99l-26 26v39M540 316l-77 77"/>
+    <path d="M353 169h-13l-82 82v39M364 183l-87 87v56M211 270v-16l25-25h32"/>
+    <path d="M540 22h-21l-18 18h-12M230 0v24l33 33h14M88 0v28l23 23h70" opacity=".45"/>
+  </g>
+  <use href="#tooth" x="205" y="64"/>
+  <use href="#tooth" x="178" y="190"/>
+  <use href="#tooth" transform="translate(427 292) rotate(90)"/>
+  <use href="#pin" x="13" y="101"/><use href="#pin" x="103" y="120"/><use href="#pin" x="386" y="100"/>
+  <use href="#pin" x="71" y="173"/><use href="#pin" x="160" y="189"/><use href="#pin" x="489" y="40"/>
+  <use href="#pin" x="258" y="290"/><use href="#pin" x="359" y="394"/><use href="#pin" x="371" y="406"/>
+  <use href="#pin" x="415" y="324"/><use href="#pin" x="211" y="270"/><use href="#pin" x="463" y="393"/>
+  <use href="#lit" x="90" y="81"/><use href="#lit" x="102" y="208"/><use href="#lit" x="300" y="342"/>
+  <use href="#lit" x="441" y="147"/><use href="#lit" x="335" y="334"/>
+</svg>

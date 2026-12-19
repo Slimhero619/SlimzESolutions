@@ -1,25 +1,20 @@
 import { services } from '../data/siteContent'
+import Icon from './Icon'
 
-function Services() {
+export default function Services() {
   return (
-    <section id="services" className="ses-section" aria-labelledby="services-title">
-      <div className="ses-container">
-        <p className="ses-kicker">Core Services</p>
-        <h2 id="services-title" className="ses-section-title">
-          Focused execution across the Microsoft 365 stack
-        </h2>
-
-        <div className="ses-card-grid">
-          {services.map((service) => (
-            <article key={service.title} className="ses-card">
-              <h3>{service.title}</h3>
-              <p>{service.description}</p>
-            </article>
-          ))}
-        </div>
+    <section id="services" className="container section" aria-labelledby="services-title">
+      <p className="eyebrow">Services</p>
+      <h2 id="services-title">What we build in Microsoft 365</h2>
+      <div className="service-grid">
+        {services.map(({ title, icon, description }) => (
+          <article key={title}>
+            <Icon name={icon} size={32} />
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </article>
+        ))}
       </div>
     </section>
   )
 }
-
-export default Services
