@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - 'fix/**'
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-check:
+    name: Build, Lint & Type Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: slimzz-ses-site
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: slimzz-ses-site/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npx tsc --noEmit -p tsconfig.app.json && npx tsc --noEmit -p tsconfig.node.json
+
+      - name: Build
+        run: npm run build
+
+      # Note: slimzz-ses-site/package.json does not define a "test" script yet (tracked as FUNC-02).
+      # Using --if-present keeps CI green until automated tests are added.
+      - name: Run automated tests (if present)
+        run: |
+          if node -e "const p = require('./package.json'); process.exit(p.scripts && p.scripts.test ? 0 : 1)"; then
+            npm test --if-present
+          else
+            echo "::notice::No \"test\" script found in slimzz-ses-site/package.json yet (tracked as FUNC-02). Skipping automated tests."
+          fi
+
+      - name: Validate vercel.json syntax (if present)
+        run: |
+          if [ -f vercel.json ]; then
+            node -e "JSON.parse(require('fs').readFileSync('vercel.json', 'utf8')); console.log('vercel.json is valid JSON');"
+          else
+            echo "No vercel.json found; skipping JSON syntax check."
+          fi

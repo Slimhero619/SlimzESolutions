@@ -25,10 +25,6 @@ export default function Header({ isDemos }: { isDemos: boolean }) {
     }}>
       <div className="container header-inner">
         <Brand />
-        <button ref={toggle} className="nav-toggle" aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open} aria-controls="navigation" onClick={() => setOpen(!open)}>
-          <Icon name={open ? 'close' : 'menu'} size={24} />
-        </button>
         <nav id="navigation" className={open ? 'open' : ''} aria-label="Primary">
           {navItems.map(({ label, href }) =>
             <a key={label} href={href} onClick={() => setOpen(false)}
@@ -36,6 +32,10 @@ export default function Header({ isDemos }: { isDemos: boolean }) {
           )}
         </nav>
         <a href="#contact" className="button outline" onClick={() => setOpen(false)}>Get in Touch</a>
+        <button ref={toggle} className="nav-toggle" aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open} aria-controls="navigation" onClick={() => setOpen(!open)}>
+          <Icon name={open ? 'close' : 'menu'} size={24} />
+        </button>
       </div>
     </header>
   )

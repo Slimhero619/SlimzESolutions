@@ -1,0 +1,5 @@
+# Generated from VITE_SITE_URL at build time (defaults to https://slimz-e-solutions.vercel.app).
+User-agent: *
+Allow: /
+
+Sitemap: %SITE_URL%/sitemap.xml
