@@ -10,9 +10,10 @@ export default function Footer() {
         <a href="/demos/">Demos</a>
         <a href="/#pricing">Pricing</a>
         <a href="/#about">About</a>
+        <a href="#contact">Contact</a>
       </nav>
       <div>
-        <p>Miami, FL · Remote</p>
+        <p>Veteran-Owned · Miami, FL · Remote</p>
         <p>© {new Date().getFullYear()} {companyName}</p>
       </div>
     </footer>

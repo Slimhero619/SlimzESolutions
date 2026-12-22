@@ -14,6 +14,18 @@ export function Brand() {
 export default function Header({ isDemos }: { isDemos: boolean }) {
   const [open, setOpen] = useState(false)
   const toggle = useRef<HTMLButtonElement>(null)
+  const nav = useRef<HTMLElement>(null)
+
+  function toggleMenu() {
+    const next = !open
+    setOpen(next)
+    if (next) {
+      window.requestAnimationFrame(() => {
+        nav.current?.querySelector<HTMLAnchorElement>('a')?.focus()
+      })
+    }
+  }
+
   return (
     <header className="header" onKeyDown={event => {
       if (event.key === 'Escape' && open) {
@@ -25,17 +37,17 @@ export default function Header({ isDemos }: { isDemos: boolean }) {
     }}>
       <div className="container header-inner">
         <Brand />
-        <button ref={toggle} className="nav-toggle" aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open} aria-controls="navigation" onClick={() => setOpen(!open)}>
-          <Icon name={open ? 'close' : 'menu'} size={24} />
-        </button>
-        <nav id="navigation" className={open ? 'open' : ''} aria-label="Primary">
+        <nav ref={nav} id="navigation" className={open ? 'open' : ''} aria-label="Primary">
           {navItems.map(({ label, href }) =>
             <a key={label} href={href} onClick={() => setOpen(false)}
               aria-current={isDemos && href === '/demos/' ? 'page' : undefined}>{label}</a>
           )}
         </nav>
         <a href="#contact" className="button outline" onClick={() => setOpen(false)}>Get in Touch</a>
+        <button ref={toggle} type="button" className="nav-toggle" aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open} aria-controls="navigation" onClick={toggleMenu}>
+          <Icon name={open ? 'close' : 'menu'} size={24} />
+        </button>
       </div>
     </header>
   )

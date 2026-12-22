@@ -13,13 +13,13 @@ export const demos: Demo[] = [
   {
     slug: 'asset-manager',
     title: 'SES Asset Manager',
-    summary: 'See who has each piece of equipment, where it is and what’s available for the next job.',
-    platform: 'SharePoint Framework (SPFx)',
+    summary: 'Interactive demonstration of an equipment register—see who has each item, where it is and what’s available for the next job using fictional browser-local data.',
+    platform: 'SharePoint Framework (SPFx) demonstration',
     storageKey: 'ses-demo-v1-preview',
     features: [
-      'Search 25 sample assets by tag, name or assignee.',
-      'Update locations, assignments and maintenance status.',
-      'Create categories and choose required fields for each one.',
+      'Search 25 fictional sample assets by tag, name or assignee.',
+      'Update locations, assignments and maintenance status locally in your browser.',
+      'Create categories and configure required custom fields for each asset type.',
     ],
     screens: [
       { label: 'Overview', file: 'overview.webp', alt: 'Equipment totals, status filters and a searchable inventory table.' },
