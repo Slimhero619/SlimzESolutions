@@ -5,7 +5,8 @@
 | Feature | What to try | Expected result |
 | --- | --- | --- |
 | Home | Use the keyboard to open and dismiss the mobile menu. Follow Pricing and both hero links. | Focus returns to the menu toggle. Pricing, the demo and the contact section open at their intended targets. |
-| Demo | Cycle through screenshots, open and dismiss the gallery, then launch the interactive demo. | Each image loads and the demo opens with 25 fictional assets. |
+| Power Apps | Open Projects, inspect the Power Apps inquiry link and try both demo galleries. Submit an equipment request, assign a reviewer and approve it. | The canvas app shows the model-driven decision. Both views reset together. A refresh restores sample data. No Microsoft account or external connection is involved. |
+| SharePoint SPFx | Cycle through screenshots, open and dismiss the gallery, then launch the interactive demo. | Each image loads and the demo opens with 25 fictional assets. |
 | Reset | Edit a demo record, cancel reset and then confirm reset. | Cancel retains the edit. Restore brings back the original record. |
 | Mobile toolbar | Measure the open demo at 14 widths from 320 to 1440 pixels before interacting. Tap Discuss Your Project on small screens. | Every button fits. The dialog closes and focus moves to the contact heading. |
 

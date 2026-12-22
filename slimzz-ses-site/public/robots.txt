@@ -1,4 +1,4 @@
-# Generated from VITE_SITE_URL at build time (defaults to https://slimz-e-solutions.vercel.app).
+# Generated from VITE_SITE_URL at build time (defaults to https://www.slimzenterprise.com).
 User-agent: *
 Allow: /
 

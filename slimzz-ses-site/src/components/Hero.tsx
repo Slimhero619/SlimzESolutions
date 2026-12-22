@@ -13,18 +13,18 @@ export default function Hero() {
           </div>
           <p className="specialty">
             <Icon name="shield" size={16} />
-            Veteran-Owned · Microsoft 365 Consulting &amp; Development
+            Veteran-Owned · Power Platform &amp; Microsoft 365
           </p>
-          <h1 id="hero-title">Replace spreadsheet workarounds and stalled workflows in Microsoft 365</h1>
+          <h1 id="hero-title">Custom Power Apps and SharePoint development</h1>
           <p className="tagline">
-            SLIMZZ Enterprise Solutions builds SharePoint (SPFx) business apps, repairs unreliable Power Automate workflows and organizes SharePoint sites—with clear documentation and a clean handoff.
+            We build canvas apps for field teams, model-driven apps for managing cases and contracts in Dataverse, and custom SharePoint web parts with SPFx.
           </p>
           <div className="hero-actions">
             <a className="button primary" href="#contact">
               Discuss Your Project <Icon name="diagonal" size={18} />
             </a>
             <a className="button secondary" href="/demos/">
-              Explore Asset Manager <Icon name="arrow" size={18} />
+              Explore App Demos <Icon name="arrow" size={18} />
             </a>
           </div>
         </div>

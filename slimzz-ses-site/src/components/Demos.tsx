@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react'
-import { demos, type Demo } from '../data/demos'
+import { assetManager, canvas, demos, type Demo } from '../data/demos'
+import { sampleRequests } from '../data/requests'
+import PowerAppsDemo from './PowerAppsDemo'
 import Icon from './Icon'
 import './Demos.css'
 
@@ -7,21 +9,43 @@ function screenUrl(demo: Demo, index = 0) {
   return '/demos/' + demo.slug + '/' + demo.screens[index].file
 }
 
+function demoUrl(app: Demo) {
+  return app === assetManager ? '/demos/' : '/demos/?app=' + app.slug
+}
+
+function DemoPicker({ app, select }: { app: Demo, select: (app: Demo) => void }) {
+  return (
+    <div className="demo-picker" role="group" aria-label="Choose an app demo">
+      {demos.map(option =>
+        <button key={option.slug} type="button" aria-pressed={option === app} onClick={() => select(option)}>
+          <Icon name={option.icon} size={21} />
+          <span><small>{option === assetManager ? 'SharePoint' : 'Power Apps'}</small>
+            {option.label}</span>
+        </button>
+      )}
+    </div>
+  )
+}
+
 export function FeaturedApp() {
-  const app = demos[0]
+  const [app, select] = useState(canvas)
   return (
     <section className="band" aria-labelledby="featured-title">
-      <div className="container section columns featured">
-        <div>
-          <p className="eyebrow">Interactive demo</p>
-          <h2 id="featured-title">{app.title}</h2>
-          <p>{app.summary}</p>
-          <p className="featured-note">Fictional sample records only—changes stay in your browser and connect to no Microsoft 365 tenant.</p>
-          <a href="/demos/" className="text-link">Explore Asset Manager <Icon name="arrow" /></a>
+      <div className="container section featured">
+        <p className="eyebrow">Interactive demos</p>
+        <h2 id="featured-title">Explore the apps</h2>
+        <DemoPicker app={app} select={select} />
+        <div className="columns featured-content">
+          <div aria-live="polite">
+            <p className="status">{app.platform}</p>
+            <h3>{app.title}</h3>
+            <p>{app.summary}</p>
+            <a href={demoUrl(app)} className="text-link">Explore {app.title} <Icon name="arrow" /></a>
+          </div>
+          <a className="featured-screen" href={demoUrl(app)} aria-label={'Preview ' + app.title}>
+            <img loading="lazy" src={screenUrl(app)} alt={app.screens[0].alt} width="1290" height="930" />
+          </a>
         </div>
-        <a className="featured-screen" href="/demos/" aria-label={'Explore ' + app.title + ' interactive demo'}>
-          <img loading="lazy" src={screenUrl(app)} alt={app.screens[0].alt} width="1290" height="930" />
-        </a>
       </div>
     </section>
   )
@@ -60,7 +84,9 @@ function Screens({ app }: { app: Demo }) {
   )
 }
 
-function LaunchDemo({ app }: { app: Demo }) {
+function LaunchDemo({ app, select }: { app: Demo, select: (app: Demo) => void }) {
+  // Both Power Apps simulations share fictional records for this page visit only.
+  const [requests, setRequests] = useState(sampleRequests)
   const modal = useRef<HTMLDialogElement>(null)
   const [running, setRunning] = useState(false)
   const [confirmingReset, setConfirmingReset] = useState(false)
@@ -69,7 +95,8 @@ function LaunchDemo({ app }: { app: Demo }) {
 
   function confirmReset() {
     try {
-      localStorage.removeItem(app.storageKey)
+      if (app === assetManager) localStorage.removeItem('ses-demo-v1-preview')
+      else setRequests(sampleRequests)
       setRevision(revision + 1)
       setConfirmingReset(false)
       setError('')
@@ -99,7 +126,9 @@ function LaunchDemo({ app }: { app: Demo }) {
         setRunning(true)
         modal.current?.showModal()
       }}>Launch Interactive Demo <Icon name="arrow" /></button>
-      <p className="demo-note">Interactive demonstration using fictional data only. Changes stay in this browser and connect to no tenant.</p>
+      <p className="demo-note">Uses fictional data only. {app === assetManager
+        ? 'Changes stay in this browser.'
+        : 'This browser simulation has no Microsoft connection. Refresh to clear both Power Apps views.'}</p>
       <dialog ref={modal} className="demo-window" aria-label={app.title + ' interactive demo'}
         onClose={() => { setRunning(false); setConfirmingReset(false); setError('') }}>
         <div className="demo-toolbar">
@@ -107,7 +136,7 @@ function LaunchDemo({ app }: { app: Demo }) {
             <Icon name="close" size={18} />
             <span>Close<span className="toolbar-full"> demo</span></span>
           </button>
-          <span className="toolbar-status">Fictional browser-local data only</span>
+          <span className="toolbar-status">{app === assetManager ? 'Fictional browser-local data only' : 'Power Apps simulation · Fictional data'}</span>
           <div className="demo-toolbar-actions">
             <button type="button" className="toolbar-btn" aria-label="Reset sample data"
               onClick={() => setConfirmingReset(true)}>
@@ -121,7 +150,9 @@ function LaunchDemo({ app }: { app: Demo }) {
         </div>
         {confirmingReset && (
           <div className="demo-confirm" role="alertdialog" aria-label="Confirm demo reset">
-            <span>Restore the original 25 fictional records? Your changes in this browser will be cleared.</span>
+            <span>{app === assetManager
+              ? 'Restore the original 25 fictional records? Your changes in this browser will be cleared.'
+              : 'Reset the sample requests and clear changes in both Power Apps views?'}</span>
             <div className="demo-confirm-actions">
               <button type="button" className="toolbar-confirm-btn" onClick={confirmReset}>Restore sample data</button>
               <button type="button" className="toolbar-cancel-btn" onClick={() => setConfirmingReset(false)}>Cancel</button>
@@ -129,7 +160,10 @@ function LaunchDemo({ app }: { app: Demo }) {
           </div>
         )}
         {error && <p className="demo-error" role="alert">{error}</p>}
-        {running && <iframe key={revision} title={app.title + ' interactive demo'}
+        {running && app !== assetManager && (
+          <PowerAppsDemo key={revision} app={app} select={select} requests={requests} onChange={setRequests} />
+        )}
+        {running && app === assetManager && <iframe key={revision} title={app.title + ' interactive demo'}
           src={'/demos/' + app.slug + '/index.html'}
           onLoad={event => {
             // Key events in a frame do not bubble to the outer dialog.
@@ -147,6 +181,20 @@ function LaunchDemo({ app }: { app: Demo }) {
 }
 
 export function DemoPage() {
+  const [app, setApp] = useState(() => {
+    const slug = new URLSearchParams(window.location.search).get('app')
+    return demos.find(demo => demo.slug === slug) ?? assetManager
+  })
+
+  function select(next: Demo) {
+    setApp(next)
+    const url = new URL(window.location.href)
+    if (next === assetManager) url.searchParams.delete('app')
+    else url.searchParams.set('app', next.slug)
+    url.hash = ''
+    window.history.replaceState(null, '', url)
+  }
+
   return (
     <div className="showcase grid-bg">
       <div className="container">
@@ -155,25 +203,23 @@ export function DemoPage() {
         </nav>
         <header className="demos-intro">
           <h1>Interactive App Demos</h1>
-          <p>Explore working browser-local demonstrations built with fictional sample data to see how SES designs clear Microsoft 365 and SharePoint interfaces.</p>
+          <p>Try SharePoint asset tracking or follow a request through two connected Power Apps simulations.</p>
         </header>
-        {demos.map(app =>
-          <section className="demo" key={app.slug} id={app.slug} aria-labelledby={app.slug + '-title'}>
-            <div className="demo-copy">
-              <p className="status">Interactive demonstration</p>
-              <h2 id={app.slug + '-title'}>{app.title}</h2>
+        <DemoPicker app={app} select={select} />
+        <section className="demo" id={app.slug} aria-labelledby="app-title">
+          <div className="demo-copy">
+            <div aria-live="polite">
+              <p className="status">{app.platform}</p>
+              <h2 id="app-title">{app.title}</h2>
               <p className="lead">{app.summary}</p>
-              <ul>{app.features.map(feature =>
-                <li key={feature}><Icon name="check" size={17} />{feature}</li>
-              )}</ul>
-              <LaunchDemo app={app} />
             </div>
-            <div>
-              <Screens app={app} />
-              <p className="platform"><Icon name="layers" size={16} />{app.platform}</p>
-            </div>
-          </section>
-        )}
+            <ul className="demo-features">{app.features.map(feature =>
+              <li key={feature}><Icon name="check" size={17} />{feature}</li>
+            )}</ul>
+            <LaunchDemo app={app} select={select} />
+          </div>
+          <Screens key={app.slug} app={app} />
+        </section>
       </div>
     </div>
   )

@@ -32,7 +32,11 @@ def home_to_demo(page, origin, evidence, width, mobile):
         expect(page.locator(section)).to_contain_text(re.compile("veteran-owned", re.I))
     experience = page.locator(".about-badges li").filter(has_text="15+ Years")
     expect(experience).to_have_text("15+ Years of Professional Experience")
-    expect(page.locator(".service-grid article")).to_have_count(4)
+    expect(page.locator("#hero-title")).to_contain_text("Power Apps")
+    expect(page.locator(".service-grid article h3")).to_have_text([
+        "Canvas app development", "Model-driven apps (MDAs)", "SharePoint and SPFx",
+        "Power Automate", "Power BI reporting", "Microsoft 365 consulting"])
+    expect(page.locator("#about")).to_contain_text("Power Platform developer")
     expect(page.locator("#pricing .price")).to_have_text(
         ["Starting at$1,500", "Starting at$3,500", "Starting at$6,000"])
     expect(page.locator(".email a")).to_have_attribute("href", "mailto:slimzztv@outlook.com")
@@ -40,7 +44,7 @@ def home_to_demo(page, origin, evidence, width, mobile):
         "href", re.compile(r"^mailto:slimzztv@outlook\.com\?subject=.+"))
     hero = page.locator(".hero-actions")
     discuss = hero.get_by_role("link", name="Discuss Your Project")
-    explore = hero.get_by_role("link", name="Explore Asset Manager")
+    explore = hero.get_by_role("link", name="Explore App Demos")
     for link in (discuss, explore):
         expect(link).to_be_in_viewport(ratio=0.99)
     if mobile:
@@ -104,6 +108,95 @@ def reset_demo(page, frame):
     print("PASS cancel preserves an edit, restore returns the original record and 25 assets")
 
 
+
+def power_apps(page, origin, evidence, width):
+    page.goto(origin + "/")
+    if width <= 820:
+        page.get_by_role("button", name="Open menu").click()
+    page.locator("#navigation").get_by_role("link", name="Projects").click()
+    expect(page.locator("#proof-title")).to_be_in_viewport()
+    projects = page.locator("#projects")
+    expect(projects.locator("details[open]")).to_contain_text("canvas app")
+    project = projects.locator("summary").filter(has_text="model-driven")
+    project.evaluate("el => el.scrollIntoView({block: 'center'})")
+    project.click()
+    expect(projects.locator("details[open]")).to_have_count(2)
+    expect(project).to_be_in_viewport(ratio=0.99)
+    expect(projects.locator("details[open]").last).to_contain_text("Dataverse")
+    expect(projects.get_by_role("link", name="Discuss a Power Apps project")).to_have_attribute(
+        "href", re.compile(r"^mailto:slimzztv@outlook\.com\?subject=[^&]*Power%20Apps"))
+    page.screenshot(path=evidence / f"projects-{width}.png")
+
+    picker = page.get_by_role("group", name="Choose an app demo")
+    picker.get_by_role("button", name=re.compile("Model-driven")).click()
+    expect(page.locator(".featured-content a.text-link")).to_have_attribute("href", "/demos/?app=model-driven")
+    page.get_by_role("link", name="Try the canvas app").click()
+    expect(page).to_have_url(origin + "/demos/?app=canvas")
+    expect(page.locator("#app-title")).to_have_text("Equipment Request")
+    check_viewport(page, width)
+    for name, slug in (("Model-driven", "model-driven"), ("Canvas", "canvas")):
+        picker.get_by_role("button", name=re.compile(name)).press("Enter")
+        expect(page).to_have_url(origin + "/demos/?app=" + slug)
+        expect(page.locator(".demo-copy .status")).to_contain_text("simulation")
+        for option in page.locator(".screen-options button").all():
+            option.click()
+            expect(option).to_have_attribute("aria-pressed", "true")
+            page.locator(".screen img").evaluate("img => img.decode()")
+
+    launch = page.get_by_role("button", name="Launch Interactive Demo")
+    launch.click()
+    window = page.locator("dialog.demo-window")
+    page.get_by_role("radio", name="Headset").check()
+    page.get_by_label("Office").select_option("Orlando")
+    page.get_by_label("Purpose").select_option("Client meetings")
+    window.get_by_role("button", name="Submit request").click()
+    expect(window.get_by_role("status")).to_contain_text("REQ-1046")
+    page.screenshot(path=evidence / f"canvas-{width}.png")
+    window.get_by_role("button", name="Review in model-driven app").click()
+    details = window.get_by_role("region", name="Request details")
+    for value in ("REQ-1046", "Headset", "Orlando", "Client meetings"):
+        expect(details).to_contain_text(value)
+    page.get_by_label("Reviewer", exact=True).select_option("Riley Shaw")
+    page.get_by_label("Filter by status").select_option("Pending")
+    page.get_by_label("Search requests").fill("no match")
+    expect(window).to_contain_text("No matching requests")
+    page.get_by_label("Search requests").fill("1046")
+    page.screenshot(path=evidence / f"model-driven-{width}.png")
+    details.get_by_role("button", name="Approve").click()
+    expect(details.get_by_role("status")).to_have_text("Approved")
+    details.get_by_role("button", name="View decision in canvas app").click()
+    latest = window.locator(".eq-record").first
+    expect(latest).to_be_focused()
+    expect(latest).to_be_in_viewport(ratio=0.99)
+    for value in ("REQ-1046", "Approved", "Riley Shaw"):
+        expect(latest).to_contain_text(value)
+    reset = window.get_by_role("button", name="Reset sample data")
+    reset.click()
+    window.get_by_role("button", name="Cancel").click()
+    expect(latest).to_contain_text("Approved")
+    reset.click()
+    window.get_by_role("button", name="Restore sample data").click()
+    expect(latest).to_contain_text("REQ-1045")
+    window.get_by_role("button", name="Model-driven app").click()
+    expect(window).not_to_contain_text("REQ-1046")
+    details.get_by_role("button", name="Decline").click()
+    expect(details.get_by_role("status")).to_have_text("Declined")
+    window.get_by_role("button", name="Canvas app", exact=True).click()
+    expect(latest).to_be_focused()
+    expect(latest).to_contain_text("Declined")
+    window.get_by_role("button", name="Model-driven app").click()
+    page.keyboard.press("Escape")
+    expect(window).to_be_hidden()
+    expect(launch).to_be_focused()
+    page.reload()
+    expect(page.locator("#app-title")).to_have_text("Request Manager")
+    launch.click()
+    expect(details.get_by_role("status")).to_have_text("Pending")
+    window.get_by_role("button", name="Discuss your project").click()
+    expect(page.locator("#contact-title")).to_be_focused()
+    print(f"PASS {width}px Power Apps projects, galleries, submit, review, decisions, reset, deep links and inquiry")
+
+
 def verify(browser, origin, evidence):
     failures = []
     for width in WIDTHS:
@@ -158,6 +251,8 @@ def verify(browser, origin, evidence):
                 print(f"PASS {width}px demo closes, scrolls and focuses the contact heading")
             if full:
                 pricing(page, origin, mobile)
+            if full or width == 320:
+                power_apps(page, origin, evidence, width)
     if failures:
         raise AssertionError("\n".join(failures))
     print(f"PASS toolbar fits at all {len(WIDTHS)} widths from 320 to 1440px")
