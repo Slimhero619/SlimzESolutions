@@ -1,4 +1,9 @@
 const paths = {
+  phone: 'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm3 17h2',
+  laptop: 'M4 16V5h16v11M1 19l3-3h16l3 3v1H1z',
+  monitor: 'M2 3h20v14H2zM12 17v4m-4 0h8',
+  headset: 'M3 14v-2a9 9 0 0 1 18 0v6a3 3 0 0 1-3 3h-5M3 12h4v6H5a2 2 0 0 1-2-2zm18 0h-4v6h4',
+  chart: 'M3 3v18h18M8 16v-5m5 5V4m5 12V8',
   arrow: 'M4 12h16m-7-7 7 7-7 7',
   diagonal: 'M5 19 19 5M6 5h13v13',
   menu: 'M3 6h18M3 12h18M3 18h18',
