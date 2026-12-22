@@ -30,6 +30,8 @@ def home_to_demo(page, origin, evidence, width, mobile):
     page.screenshot(path=evidence / f"home-{width}.png")
     for section in (".specialty", ".about-badges", ".footer"):
         expect(page.locator(section)).to_contain_text(re.compile("veteran-owned", re.I))
+    experience = page.locator(".about-badges li").filter(has_text="15+ Years")
+    expect(experience).to_have_text("15+ Years of Professional Experience")
     expect(page.locator(".service-grid article")).to_have_count(4)
     expect(page.locator("#pricing .price")).to_have_text(
         ["Starting at$1,500", "Starting at$3,500", "Starting at$6,000"])
