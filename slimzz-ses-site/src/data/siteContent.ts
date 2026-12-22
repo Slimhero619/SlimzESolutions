@@ -5,32 +5,38 @@ export const email = 'slimzztv@outlook.com'
 export const navItems = [
   { label: 'Services', href: '/#services' },
   { label: 'Demos', href: '/demos/' },
+  { label: 'Pricing', href: '/#pricing' },
   { label: 'About', href: '/#about' },
   { label: 'Contact', href: '#contact' },
 ]
 
 export const capabilities = [
-  { label: 'Microsoft 365 Integration', icon: 'grid' },
-  { label: 'Cloud Architecture', icon: 'cloud' },
-  { label: 'Precision Automation', icon: 'automation' },
-  { label: 'Enterprise Security', icon: 'shield' },
+  { label: 'SharePoint & SPFx', icon: 'folder' },
+  { label: 'Power Platform & Automation', icon: 'automation' },
+  { label: 'Microsoft 365 Consulting', icon: 'grid' },
+  { label: 'Custom Business Apps', icon: 'layers' },
 ] as const
 
 export const services = [
   {
-    icon: 'layers',
-    title: 'Custom business apps',
-    description: 'Give your team one place to log equipment, submit requests or track approvals. We build apps in Power Apps and the SharePoint Framework.',
+    icon: 'folder',
+    title: 'SharePoint and SPFx development',
+    description: 'Reorganize sites, libraries and permissions, and build modular SharePoint Framework (SPFx) web parts that keep operational data inside your Microsoft 365 environment.',
   },
   {
     icon: 'flow',
-    title: 'Workflow automation',
-    description: 'We trace failed Power Automate runs, repair approval routes and add alerts so the right person knows when a request needs attention.',
+    title: 'Power Platform and automation',
+    description: 'Build Power Apps and Power Automate workflows, trace failed runs, repair stalled approval routes and add alerts so the right owner knows when a request needs attention.',
   },
   {
-    icon: 'folder',
-    title: 'SharePoint governance',
-    description: 'We reorganize sites and libraries, review permissions and help site owners keep documents easy to find and access up to date.',
+    icon: 'cloud',
+    title: 'Microsoft 365 consulting',
+    description: 'Review your tenant structure, permissions and handoff processes to give IT and operations teams a clear, prioritized plan for stabilizing Microsoft 365.',
+  },
+  {
+    icon: 'layers',
+    title: 'Custom business applications',
+    description: 'Replace scattered spreadsheets and email tracking with focused internal apps for equipment registers, intake requests and operational tracking—delivered with documentation for your team.',
   },
 ] as const
 

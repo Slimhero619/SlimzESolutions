@@ -4,24 +4,27 @@
 }
 .showcase::before { opacity: .4; }
 .crumbs { display: flex; align-items: center; gap: 13px; font-size: .95rem; color: var(--muted); }
-.crumbs h1 { color: var(--ink); font-size: inherit; font-weight: 500; }
-.crumbs span { color: #5e738e; }
-.crumbs a:hover, .demo-toolbar button:hover { color: var(--aqua); }
+.crumbs [aria-current="page"] { color: var(--ink); font-weight: 500; }
+.crumbs span[aria-hidden="true"] { color: #5e738e; }
+.crumbs a:hover, .toolbar-btn:hover { color: var(--aqua); }
+.demos-intro { margin-top: clamp(24px, 3vw, 36px); max-width: 64ch; }
+.demos-intro h1 { font-size: clamp(2rem, 3.3vw, 3rem); letter-spacing: -.04em; line-height: 1.1; }
+.demos-intro p { margin-top: 12px; font-size: 1.05rem; }
 .demo {
   display: grid;
   grid-template-columns: .81fr 1.19fr;
   align-items: center;
   gap: 6%;
-  padding-top: clamp(40px, 4.3vw, 78px);
+  padding-top: clamp(32px, 3.8vw, 56px);
 }
 .demo + .demo { margin-top: 80px; border-top: 1px solid var(--line); }
 .status::before { content: ""; display: block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 12px #22e8ccaa; }
-.demo h2 { font-size: clamp(2.4rem, 3.65vw, 3.65rem); }
-.demo .lead { font-size: clamp(1.08rem, 1.4vw, 1.26rem); line-height: 1.55; margin-top: 17px; }
-.demo ul { display: grid; gap: 13px; margin: 29px 0 34px; line-height: 1.55; color: #d5e3f2; }
+.demo h2 { font-size: clamp(2.1rem, 3.3vw, 3.2rem); }
+.demo .lead { font-size: clamp(1.04rem, 1.3vw, 1.2rem); line-height: 1.55; margin-top: 17px; }
+.demo ul { display: grid; gap: 13px; margin: 26px 0 32px; line-height: 1.55; color: #d5e3f2; }
 .demo li { display: flex; align-items: start; gap: 11px; }
 .demo li svg { margin-top: .25rem; color: var(--aqua); }
-.demo-note { font-size: .84rem; margin-top: 15px; }
+.demo-note { font-size: .85rem; margin-top: 15px; max-width: 44ch; }
 .screens {
   padding: 10px;
   background: linear-gradient(125deg, #18364c, #10233a 60%);
@@ -45,6 +48,8 @@
   position: absolute;
   bottom: 12px;
   right: 12px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 10px;
   border: 1px solid #495a71;
   border-radius: 8px;
@@ -70,34 +75,89 @@ dialog { padding: 0; border: none; color: inherit; }
 dialog::backdrop { background: #030a17e8; backdrop-filter: blur(8px); }
 .lightbox { background: transparent; overflow: visible; max-width: 96vw; max-height: 94dvh; }
 .lightbox img { width: auto; max-height: 86dvh; max-width: 96vw; border-radius: 8px; object-fit: contain; }
-.close-preview { bottom: auto; top: 5px; right: 5px; z-index: 1; }
+.close-preview { bottom: auto; top: 8px; right: 8px; z-index: 1; }
 .demo-window[open] {
   display: flex; flex-direction: column; margin: 0;
   width: 100%; max-width: none; height: 100dvh; max-height: none; background: var(--navy);
 }
 .demo-window iframe { display: block; width: 100%; flex: 1; border: 0; background: #edf2f6; }
-.demo-toolbar { display: flex; padding: 6px 3%; justify-content: space-between; gap: 10px; align-items: center; border-bottom: 1px solid var(--line); }
-.demo-toolbar span { color: var(--muted); font-size: .92rem; }
-.demo-toolbar button { display: flex; min-height: 44px; gap: 8px; padding: 8px; align-items: center; font-size: .92rem; }
-.demo-window p { padding: 8px 5%; color: var(--ink); }
+.demo-toolbar {
+  display: flex;
+  padding: 8px 3%;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.demo-toolbar-actions { display: flex; align-items: center; gap: 12px; }
+.toolbar-status { color: var(--muted); font-size: .9rem; text-align: center; }
+.toolbar-btn {
+  display: inline-flex;
+  min-height: 44px;
+  gap: 8px;
+  padding: 8px 10px;
+  align-items: center;
+  font-size: .92rem;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.toolbar-cta {
+  min-height: 40px;
+  padding: .5rem 1.05rem;
+  gap: .5rem;
+  font-size: .9rem;
+  border-radius: 8px;
+}
+.demo-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 3%;
+  background: #13253a;
+  border-bottom: 1px solid #2c4a66;
+  font-size: .92rem;
+  color: var(--ink);
+}
+.demo-confirm-actions { display: flex; gap: 10px; }
+.toolbar-confirm-btn, .toolbar-cancel-btn {
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: 7px;
+  font-size: .88rem;
+  font-weight: 600;
+}
+.toolbar-confirm-btn { background: var(--aqua); color: #042028; }
+.toolbar-confirm-btn:hover { background: #62f7e6; }
+.toolbar-cancel-btn { border: 1px solid #475870; color: var(--ink); }
+.toolbar-cancel-btn:hover { border-color: var(--aqua); color: var(--aqua); }
+.demo-error { padding: 10px 3%; color: var(--ink); background: #2c1c29; border-bottom: 1px solid #6b364d; font-size: .92rem; }
 
 @media (max-width: 1050px) {
   .demo { gap: 4%; grid-template-columns: 1fr 1.15fr; }
+}
+@media (max-width: 900px) {
+  .toolbar-status { display: none; }
 }
 @media (max-width: 880px) {
   .demo { grid-template-columns: 1fr; gap: 40px; }
   .showcase .container { max-width: 670px; }
 }
 @media (max-width: 560px) {
-  .demo { gap: 28px; padding-top: 32px; }
-  .demo h2 { font-size: clamp(2rem, 9.2vw, 2.65rem); }
+  .demo { gap: 28px; padding-top: 28px; }
+  .demo h2 { font-size: clamp(1.85rem, 8.2vw, 2.45rem); }
   .demo .lead { margin-top: 13px; }
   .demo ul { margin: 20px 0 24px; font-size: .95rem; }
-  .demo .primary { width: 100%; }
-  .demo-note { text-align: center; font-size: .79rem; margin-top: 10px; }
+  .demo-copy > .primary { width: 100%; }
+  .demo-note { text-align: center; font-size: .82rem; margin-top: 12px; max-width: none; }
   .screens { padding: 6px; border-radius: 12px; }
   .screen-options { gap: 0; margin-top: 6px; }
   .screen-options button { font-size: clamp(.69rem, 3.2vw, .9rem); }
   .screen span { padding: 7px; bottom: 7px; right: 7px; }
-  .demo-toolbar span { display: none; }
+  .demo-toolbar { padding: 6px 3%; gap: 6px; }
+  .demo-toolbar-actions { gap: 6px; }
+  .toolbar-full { display: none; }
+  .toolbar-btn { padding: 8px 6px; font-size: .84rem; gap: 5px; }
+  .button.toolbar-cta { padding: .5rem .6rem; gap: .4rem; font-size: .82rem; min-height: 44px; }
 }
