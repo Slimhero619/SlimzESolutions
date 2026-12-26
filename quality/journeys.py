@@ -26,6 +26,8 @@ def pricing(page, origin, mobile):
 def resources(page, origin, evidence, width, mobile):
     if mobile:
         page.get_by_role("button", name="Open menu").tap()
+        # Wait for the menu's initial focus before sending a key to another item.
+        expect(page.locator("#navigation a").first).to_be_focused()
     nav_link = page.locator("#navigation").get_by_role("link", name="Resources")
     nav_link.press("Enter")
     expect(page).to_have_url(origin + "/#resources")
