@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import Header from './Header'
 import Footer from './Footer'
 import Icon from './Icon'
@@ -39,6 +39,7 @@ const signOff = {
 }
 
 function Checklist() {
+  const preview = useRef<HTMLTextAreaElement>(null)
   const [done, setDone] = useState<string[]>([])
   const open = checks.filter(item => !done.includes(item.title))
   const next = open[0] ?? signOff
@@ -75,6 +76,15 @@ function Checklist() {
       </section>
       <a className="button primary" href={'data:text/plain;charset=utf-8,' + encodeURIComponent(plan)}
         download="SES-Handover-Plan.txt"><Icon name="download" /> Download action plan</a>
+      <details className="plan-preview">
+        <summary>View and copy plan</summary>
+        <textarea ref={preview} aria-label="Action plan text" readOnly value={plan} rows={9} />
+        <button type="button" className="button outline" onClick={() => {
+          preview.current?.focus()
+          preview.current?.select()
+        }}>Select all text</button>
+        <p>Use your device’s Copy command to paste the plan into a ticket.</p>
+      </details>
     </section>
   )
 }
