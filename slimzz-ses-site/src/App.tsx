@@ -3,6 +3,7 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import Services from './components/Services'
 import ProofSection from './components/ProofSection'
+import Resources from './components/Resources'
 import About from './components/About'
 import EngagementOptions from './components/EngagementOptions'
 import ContactCTA from './components/ContactCTA'
@@ -17,6 +18,7 @@ function App() {
     // Cross-page fragment navigation can run before React mounts the target.
     const target = document.getElementById(window.location.hash.slice(1))
     target?.scrollIntoView({ behavior: 'instant' })
+    if (target?.id === 'resources') target.focus({ preventScroll: true })
   }, [])
 
   return (
@@ -30,6 +32,7 @@ function App() {
             <Services />
             <FeaturedApp />
             <ProofSection />
+            <Resources />
             <About />
             <EngagementOptions />
           </>

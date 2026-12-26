@@ -8,6 +8,7 @@ export default function Footer() {
       <nav aria-label="Footer">
         <a href="/#services">Services</a>
         <a href="/demos/">Demos</a>
+        <a href="/#resources">Resources</a>
         <a href="/#pricing">Pricing</a>
         <a href="/#about">About</a>
         <a href="#contact">Contact</a>

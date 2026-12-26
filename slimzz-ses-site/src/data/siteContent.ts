@@ -6,6 +6,7 @@ export const navItems = [
   { label: 'Services', href: '/#services' },
   { label: 'Projects', href: '/#projects' },
   { label: 'Demos', href: '/demos/' },
+  { label: 'Resources', href: '/#resources' },
   { label: 'Pricing', href: '/#pricing' },
   { label: 'About', href: '/#about' },
   { label: 'Contact', href: '#contact' },
@@ -41,6 +42,7 @@ export const services = [
     icon: 'flow',
     title: 'Power Automate',
     description: 'Route requests to the right reviewer, send reminders and flag overdue work. We also trace failed runs and repair approval flows that have stalled.',
+    demo: { href: '/#resources', label: 'Get the handover worksheet' },
   },
   {
     icon: 'chart',
