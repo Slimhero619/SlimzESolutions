@@ -23,6 +23,37 @@ def pricing(page, origin, mobile):
     expect(page.locator("#pricing-title")).to_be_in_viewport(ratio=0.99)
 
 
+def resources(page, origin, evidence, width, mobile):
+    if mobile:
+        page.get_by_role("button", name="Open menu").tap()
+        # Wait for the menu's initial focus before sending a key to another item.
+        expect(page.locator("#navigation a").first).to_be_focused()
+    nav_link = page.locator("#navigation").get_by_role("link", name="Resources")
+    nav_link.press("Enter")
+    expect(page).to_have_url(origin + "/#resources")
+    expect(page.locator("#resources-title")).to_be_in_viewport(ratio=0.99)
+    expect(page.get_by_role("navigation", name="Footer").get_by_role(
+        "link", name="Resources")).to_have_attribute("href", "/#resources")
+    expect(page.get_by_role("link", name="Get the handover worksheet")).to_have_attribute(
+        "href", "/#resources")
+    section = page.locator("#resources")
+    expect(section).to_contain_text("In development")
+    expect(section.get_by_role("link", name="Ask about the toolkit")).to_have_attribute(
+        "href", re.compile(r"^mailto:slimzztv@outlook\.com\?subject=.+Power%20Automate%20Handover%20Toolkit&body="))
+    check_viewport(page, width)
+    download_link = section.get_by_role("link", name="Download worksheet")
+    page.keyboard.press("Tab")
+    expect(download_link).to_be_focused()
+    with page.expect_download() as event:
+        download_link.click()
+    download = event.value
+    assert download.suggested_filename == "SES-Flow-Handover-Worksheet.pdf"
+    data = download.path().read_bytes()
+    assert data.startswith(b"%PDF-") and b"/AcroForm" in data and data.rstrip().endswith(b"%%EOF")
+    section.screenshot(path=evidence / f"resources-{width}.png")
+    print(f"PASS {width}px Resources navigation, worksheet download and toolkit inquiry")
+
+
 def home_to_demo(page, origin, evidence, width, mobile):
     page.goto(origin + "/")
     expect(page.locator("#hero-title")).to_be_visible()
@@ -68,6 +99,7 @@ def home_to_demo(page, origin, evidence, width, mobile):
         page.keyboard.press("Escape")
         expect(toggle).to_have_attribute("aria-expanded", "false")
         expect(toggle).to_be_focused()
+    resources(page, origin, evidence, width, mobile)
     pricing(page, origin, mobile)
     page.locator("#pricing").screenshot(path=evidence / f"pricing-{width}.png")
     discuss.click()
@@ -264,6 +296,8 @@ def verify(browser, origin, evidence):
                 expect(page.locator("#contact-title")).to_be_in_viewport(ratio=0.99)
                 print(f"PASS {width}px demo closes, scrolls and focuses the contact heading")
             if full:
+                resources(page, origin, evidence, width, mobile)
+                page.goto(origin + "/demos/")
                 pricing(page, origin, mobile)
             if full or width == 320:
                 power_apps(page, origin, evidence, width)

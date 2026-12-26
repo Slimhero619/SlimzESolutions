@@ -4,6 +4,7 @@ const paths = {
   monitor: 'M2 3h20v14H2zM12 17v4m-4 0h8',
   headset: 'M3 14v-2a9 9 0 0 1 18 0v6a3 3 0 0 1-3 3h-5M3 12h4v6H5a2 2 0 0 1-2-2zm18 0h-4v6h4',
   chart: 'M3 3v18h18M8 16v-5m5 5V4m5 12V8',
+  download: 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
   arrow: 'M4 12h16m-7-7 7 7-7 7',
   diagonal: 'M5 19 19 5M6 5h13v13',
   menu: 'M3 6h18M3 12h18M3 18h18',
