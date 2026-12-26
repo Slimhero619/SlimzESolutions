@@ -62,6 +62,28 @@
 }
 .next-step h3 { font-size: 1.1rem; margin-block: 5px; }
 .flow-card .primary { width: 100%; }
+.plan-preview summary {
+  cursor: pointer;
+  color: var(--aqua);
+  padding: 15px 0 9px;
+  text-align: center;
+  font-weight: 600;
+}
+.plan-preview textarea {
+  width: 100%;
+  display: block;
+  margin: 8px 0 14px;
+  padding: 14px;
+  resize: vertical;
+  font: inherit;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--navy);
+  border: 1px solid #45637b;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.plan-preview p { font-size: .9rem; margin-top: 8px; }
 .sample-table h3 { margin-bottom: 6px; }
 .sample-labels { margin: 26px 10px 8px; }
 .sample-table button {
