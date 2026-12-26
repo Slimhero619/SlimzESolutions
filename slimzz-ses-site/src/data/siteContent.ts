@@ -86,17 +86,17 @@ export const engagementOptions = [
   {
     title: 'Microsoft 365 Systems Review',
     summary: 'We review your sites, permissions and workflows and give you a prioritized list of fixes.',
-    price: '$1,500',
+    price: '$1,250',
   },
   {
     title: 'Workflow Rescue & Cleanup',
     summary: 'We repair an unreliable process, test the changes and document how your team can maintain it.',
-    price: '$3,500',
+    price: '$2,750',
   },
   {
     title: 'Business Process Solution',
     summary: 'We design, build and hand over a custom app or workflow for one business process.',
-    price: '$6,000',
+    price: '$5,000',
   },
 ]
 

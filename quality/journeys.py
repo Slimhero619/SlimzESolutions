@@ -1,5 +1,6 @@
 """Exercise the built site and its embedded demo in isolated Chromium sessions."""
 import re
+from urllib.parse import quote
 
 from playwright.sync_api import expect
 
@@ -37,8 +38,20 @@ def home_to_demo(page, origin, evidence, width, mobile):
         "Canvas app development", "Model-driven apps (MDAs)", "SharePoint and SPFx",
         "Power Automate", "Power BI reporting", "Microsoft 365 consulting"])
     expect(page.locator("#about")).to_contain_text("Power Platform developer")
-    expect(page.locator("#pricing .price")).to_have_text(
-        ["Starting at$1,500", "Starting at$3,500", "Starting at$6,000"])
+    offers = [
+        ("Microsoft 365 Systems Review", "$1,250"),
+        ("Workflow Rescue & Cleanup", "$2,750"),
+        ("Business Process Solution", "$5,000"),
+    ]
+    cards = page.locator("#pricing .plans a")
+    expect(cards).to_have_count(len(offers))
+    for card, (title, price) in zip(cards.all(), offers):
+        expect(card.locator("h3")).to_have_text(title)
+        expect(card.locator(".price")).to_have_text("Starting at" + price)
+        expect(card).to_have_accessible_name(f"Email us about {title}, starting at {price}")
+        subject = quote(f"Consultation request | {title}")
+        expect(card).to_have_attribute(
+            "href", re.compile(r"^mailto:slimzztv@outlook\.com\?subject=" + re.escape(subject) + "&body="))
     expect(page.locator(".email a")).to_have_attribute("href", "mailto:slimzztv@outlook.com")
     expect(page.locator("#contact a.primary")).to_have_attribute(
         "href", re.compile(r"^mailto:slimzztv@outlook\.com\?subject=.+"))
@@ -56,6 +69,7 @@ def home_to_demo(page, origin, evidence, width, mobile):
         expect(toggle).to_have_attribute("aria-expanded", "false")
         expect(toggle).to_be_focused()
     pricing(page, origin, mobile)
+    page.locator("#pricing").screenshot(path=evidence / f"pricing-{width}.png")
     discuss.click()
     expect(page).to_have_url(origin + "/#contact")
     expect(page.locator("#contact-title")).to_be_in_viewport(ratio=0.99)
