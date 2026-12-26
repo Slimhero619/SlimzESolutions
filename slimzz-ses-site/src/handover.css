@@ -1,0 +1,95 @@
+.check-stage {
+  background: radial-gradient(ellipse at 24% 20%, #123148, transparent 62%), var(--navy);
+  border-bottom: 1px solid var(--line);
+}
+.kit-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+  padding-block: clamp(44px, 5vw, 80px);
+}
+.kit-copy h1 {
+  font-size: clamp(2.4rem, 4.25vw, 4rem);
+  letter-spacing: -.047em;
+  line-height: 1.065;
+}
+.kit-copy > p:not(.eyebrow, .kit-note) { font-size: 1.12rem; color: #c6d8e8; margin-top: 18px; }
+.worksheet-link { display: grid; justify-items: start; gap: 11px; margin-top: 28px; }
+.worksheet-link span, .kit-note { font-size: .88rem; color: var(--muted); }
+.check-stage .kit-note { margin-top: 14px; max-width: 46ch; }
+.handover-page .button { white-space: normal; padding-inline: 20px; }
+.flow-card {
+  background: var(--panel);
+  border: 1px solid #30526a;
+  border-radius: 18px;
+  padding: clamp(20px, 2.25vw, 34px);
+  box-shadow: 0 18px 40px #030c1830;
+}
+.check-heading, .check-progress, .check-heading button, .sample-table button,
+.sample-labels { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.check-heading h2, .sample-table h3 { font-size: 1.4rem; letter-spacing: -.03em; }
+.check-heading button { color: #b7cada; font-size: .9rem; gap: 7px; min-height: 44px; }
+.check-heading button:hover { color: white; }
+.check-progress { margin: 4px 0 12px; color: var(--aqua); font-size: .85rem; }
+.check-progress progress { flex: 1; min-width: 0; width: 0; height: 7px; accent-color: var(--aqua); }
+.flow-card label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: .98rem;
+  line-height: 1.45;
+  padding: 12px 0;
+  cursor: pointer;
+  border-bottom: 1px solid var(--line);
+}
+.flow-card label:hover { color: var(--aqua); }
+.flow-card input { flex: none; width: 19px; height: 19px; margin: 0 0 0 2px; accent-color: var(--aqua); cursor: pointer; }
+.flow-card input:focus-visible { outline: 2px solid var(--aqua); }
+.next-step, .sample-table [role="status"] {
+  margin: 20px 0;
+  background: #122e3d;
+  border-left: 3px solid var(--aqua);
+  padding: 14px 18px;
+}
+.next-step p, .sample-table p { font-size: .94rem; color: #c2d4e4; line-height: 1.5; }
+.next-step p:first-child, .sample-labels {
+  color: var(--aqua);
+  font-size: .74rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-weight: 600;
+}
+.next-step h3 { font-size: 1.1rem; margin-block: 5px; }
+.flow-card .primary { width: 100%; }
+.sample-table h3 { margin-bottom: 6px; }
+.sample-labels { margin: 26px 10px 8px; }
+.sample-table button {
+  border-block-start: 1px solid #29435c;
+  width: 100%;
+  padding: 14px 10px;
+  text-align: left;
+  font-weight: 600;
+}
+.sample-table button[aria-pressed="true"] { background: #193a4a; box-shadow: inset 3px 0 var(--aqua); }
+.sample-table button:hover { background: #1a344b; }
+.sample-table small { display: block; font-size: .75rem; letter-spacing: .05em; color: #acc4d8; margin-bottom: 4px; }
+.sample-table button span + span { color: var(--aqua); text-align: right; font-size: .91rem; }
+.sample-table [role="status"] { margin-bottom: 0; }
+@media (max-width: 950px) {
+  .kit-columns { grid-template-columns: 1fr; max-width: 660px; gap: 32px; }
+  .kit-copy h1 { font-size: clamp(2.1rem, 7vw, 3.1rem); }
+  .kit-copy > p:not(.eyebrow, .kit-note) { font-size: 1rem; }
+  .worksheet-link { margin-top: 18px; }
+}
+@media (max-width: 560px) {
+  .kit-columns { padding-block: 32px; gap: 24px; }
+  .flow-card { padding: 16px; }
+  .kit-copy .eyebrow { font-size: .7rem; letter-spacing: .1em; }
+  .flow-card label { gap: 11px; }
+  .check-heading h2, .sample-table h3 { font-size: 1.16rem; }
+  .sample-table button { display: grid; gap: 5px; }
+  .sample-table button span + span { text-align: left; }
+  .sample-labels { display: none; }
+  .sample-table h3 + p { margin-bottom: 18px; }
+}

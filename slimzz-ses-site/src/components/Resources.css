@@ -5,7 +5,13 @@
   grid-template-columns: 1.1fr 1fr;
   gap: clamp(32px, 6vw, 88px);
 }
-.handover .button { margin-top: 26px; max-width: 100%; }
+.resource-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.handover .button { max-width: 100%; padding-inline: 19px; }
+.toolkit-links { display: grid; justify-items: start; }
+.toolkit-links a:last-child { color: #c5d7e9; }
+@media (max-width: 560px) {
+  .resource-actions .button { width: 100%; }
+}
 #worksheet-format { font-size: .88rem; margin-top: 12px; }
 .flow-example {
   padding: clamp(20px, 3vw, 36px);

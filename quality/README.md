@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | Home | Use the keyboard to open and dismiss the mobile menu. Follow Pricing and both hero links. | Focus returns to the menu toggle. Pricing, the demo and the contact section open at their intended targets. |
 | Resources | Follow Resources from the homepage and demos. Download the worksheet and inspect the toolkit inquiry. | The single-flow PDF has fillable fields. The multi-flow toolkit is marked in development. The inquiry targets the correct address and subject. |
+| Handover check | Open Check your flow or follow the preview link. Toggle individual checks, download a plan, reset and inspect three sample rows. | The download lists only open actions and a sign-off reminder. Answers clear on reload. The worksheet stays free. The full toolkit remains private. |
 | Power Apps | Open Projects, inspect the Power Apps inquiry link and try both demo galleries. Submit an equipment request, assign a reviewer and approve it. | The canvas app shows the model-driven decision. Both views reset together. A refresh restores sample data. No Microsoft account or external connection is involved. |
 | SharePoint SPFx | Cycle through screenshots, open and dismiss the gallery, then launch the interactive demo. | Each image loads and the demo opens with 25 fictional assets. |
 | Reset | Edit a demo record, cancel reset and then confirm reset. | Cancel retains the edit. Restore brings back the original record. |

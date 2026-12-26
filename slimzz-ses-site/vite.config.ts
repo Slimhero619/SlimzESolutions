@@ -38,6 +38,7 @@ export default defineConfig(({ mode }) => {
       rolldownOptions: {
         input: {
           home: fileURLToPath(new URL('./index.html', import.meta.url)),
+          handover: fileURLToPath(new URL('./resources/power-automate-handover/index.html', import.meta.url)),
           demos: fileURLToPath(new URL('./demos/index.html', import.meta.url)),
         },
       },

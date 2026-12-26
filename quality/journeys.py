@@ -43,6 +43,8 @@ def resources(page, origin, evidence, width, mobile):
     check_viewport(page, width)
     download_link = section.get_by_role("link", name="Download worksheet")
     page.keyboard.press("Tab")
+    expect(section.get_by_role("link", name="Check your flow")).to_be_focused()
+    page.keyboard.press("Tab")
     expect(download_link).to_be_focused()
     with page.expect_download() as event:
         download_link.click()
@@ -52,6 +54,67 @@ def resources(page, origin, evidence, width, mobile):
     assert data.startswith(b"%PDF-") and b"/AcroForm" in data and data.rstrip().endswith(b"%%EOF")
     section.screenshot(path=evidence / f"resources-{width}.png")
     print(f"PASS {width}px Resources navigation, worksheet download and toolkit inquiry")
+
+
+def handover(page, origin, evidence, width):
+    path = "/resources/power-automate-handover/"
+    if width in (390, 1440):
+        page.get_by_role("link", name="Check your flow").click()
+    else:
+        page.goto(origin + path)
+    expect(page).to_have_url(origin + path)
+    expect(page.get_by_role("heading", level=1)).to_contain_text("flow")
+    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", re.compile(path + "$"))
+    check_viewport(page, width)
+    if width not in (320, 390, 1440):
+        return
+    checks = page.get_by_role("checkbox")
+    expect(checks).to_have_count(5)
+    next_step = page.get_by_role("region", name="Your next step")
+    expect(next_step).to_contain_text("Name the next owner")
+    checks.first.press("Space")
+    expect(next_step).to_contain_text("Trace the connections")
+    checks.nth(3).check()
+    link = page.get_by_role("link", name="Download action plan")
+    with page.expect_download() as event:
+        link.click()
+    plan = event.value.path().read_text(encoding="utf-8")
+    assert event.value.suggested_filename == "SES-Handover-Plan.txt"
+    assert "3 of 5 checks open" in plan and "Trace the connections" in plan
+    assert "Name the next owner" not in plan and "Test the outcome" not in plan
+    page.evaluate("scrollTo({top: 0, behavior: 'instant'})")
+    page.screenshot(path=evidence / f"handover-{width}.png", full_page=True)
+    for item in checks.all():
+        item.check()
+    expect(next_step).to_contain_text("Collect sign-off")
+    expect(page.get_by_text("5 of 5 checked")).to_be_visible()
+    checks.nth(2).uncheck()
+    expect(next_step).to_contain_text("Verify access")
+    page.get_by_role("button", name="Reset").click()
+    expect(page.get_by_text("0 of 5 checked")).to_be_visible()
+    expect(next_step).to_contain_text("Name the next owner")
+    checks.last.check()
+    page.reload()
+    expect(page.get_by_text("0 of 5 checked")).to_be_visible()
+    sample = page.get_by_role("region", name="Sample inventory")
+    for name, detail in [("Dispatch Alerts", "OpsMail"), ("Weekly Inventory", "sign-off"),
+                         ("Equipment Return", "TEST-104")]:
+        row = sample.get_by_role("button", name=re.compile(name))
+        row.click()
+        expect(row).to_have_attribute("aria-pressed", "true")
+        expect(sample.get_by_role("status")).to_contain_text(detail)
+        check_viewport(page, width)
+    expect(page.get_by_role("link", name="Ask about the toolkit")).to_have_attribute(
+        "href", re.compile(r"^mailto:slimzztv@outlook\.com\?subject=.+Power%20Automate%20Handover%20Toolkit&body="))
+    with page.expect_download() as download:
+        page.get_by_role("link", name="Download worksheet").click()
+    assert b"/AcroForm" in download.value.path().read_bytes()
+    page.goto(origin + "/#resources")
+    page.get_by_role("link", name="Preview the inventory").click()
+    expect(page).to_have_url(origin + path + "#inventory")
+    expect(page.locator("#kit-title")).to_be_in_viewport(ratio=0.99)
+    expect(page.locator("#inventory")).to_be_focused()
+    print(f"PASS {width}px shareable handover check, plan, example inventory and free PDF")
 
 
 def home_to_demo(page, origin, evidence, width, mobile):
@@ -301,6 +364,9 @@ def verify(browser, origin, evidence):
                 pricing(page, origin, mobile)
             if full or width == 320:
                 power_apps(page, origin, evidence, width)
+            if full:
+                page.goto(origin + "/#resources")
+            handover(page, origin, evidence, width)
     if failures:
         raise AssertionError("\n".join(failures))
     print(f"PASS toolbar fits at all {len(WIDTHS)} widths from 320 to 1440px")
