@@ -13,11 +13,16 @@ export default function Resources() {
           <h2 id="resources-title">Power Automate handover worksheet</h2>
           <p>When a flow owner leaves, which steps could stop working? Use this one-page checklist
             to record who takes over, check each connection and test the result.</p>
-          <a className="button primary" href="/resources/SES-Flow-Handover-Worksheet.pdf"
-            download aria-describedby="worksheet-format">
-            <Icon name="download" /> Download worksheet
-          </a>
-          <p id="worksheet-format">Free fillable PDF · No signup required</p>
+          <div className="resource-actions">
+            <a className="button primary" href="/resources/power-automate-handover/">
+              Check your flow <Icon name="arrow" />
+            </a>
+            <a className="button secondary" href="/resources/SES-Flow-Handover-Worksheet.pdf"
+              download aria-describedby="worksheet-format">
+              <Icon name="download" /> Download worksheet
+            </a>
+          </div>
+          <p id="worksheet-format">Free action plan and fillable PDF · No signup required</p>
         </div>
         <aside className="flow-example" aria-label="Example of a failed equipment return flow">
           <h3>Example · Equipment return</h3>
@@ -34,12 +39,17 @@ export default function Resources() {
         <div>
           <p className="toolkit-status">In development</p>
           <h3>{toolkit}</h3>
-          <p>Managing multiple flows? We’re building an Excel inventory and a guide to help you
-            track owners, shared connections and test results across your team.</p>
+          <p>Track up to 100 flows and 500 steps in one Excel workbook.
+            See which handovers still need a test, a new connection or sign-off.</p>
         </div>
-        <a className="text-link" href={consultationLink('the ' + toolkit)}>
-          Ask about the toolkit <Icon name="arrow" />
-        </a>
+        <div className="toolkit-links">
+          <a className="text-link" href="/resources/power-automate-handover/#inventory">
+            Preview the inventory <Icon name="arrow" />
+          </a>
+          <a className="text-link" href={consultationLink('the ' + toolkit)}>
+            Ask about the toolkit <Icon name="diagonal" />
+          </a>
+        </div>
       </div>
     </section>
   )
